@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="description" content="Account support — we're here to help." />
+    <meta property="og:title" content="Support Assistant" />
+    <meta property="og:description" content="Account support — we're here to help." />
+    <title>Support Assistant</title>
+    <link rel="stylesheet" href="/src/styles/chat.css" />
+  </head>
+  <body>
+    <div id="app" class="app">
+      <aside class="sidebar" aria-hidden="true">
+        <div class="sidebar-card">
+          <p class="sidebar-label">Ticket</p>
+          <p class="sidebar-value">#48291</p>
+          <p class="sidebar-label">Queue</p>
+          <p class="sidebar-value">Priority</p>
+          <p class="sidebar-label">Est. wait</p>
+          <p class="sidebar-value">&lt; 2 min</p>
+        </div>
+      </aside>
+      <main class="chat-shell">
+        <header class="chat-header" id="chat-header">
+          <div class="avatar" id="bot-avatar" aria-hidden="true">S</div>
+          <div class="header-text">
+            <h1 class="bot-name" id="bot-name">Support Assistant</h1>
+            <p class="bot-status" id="bot-status">
+              <span class="online-dot"></span> Online · Typically replies in a few seconds
+            </p>
+          </div>
+        </header>
+        <div class="countdown-banner hidden" id="countdown-banner" role="status">
+          Session expires in <span id="countdown">04:59</span>
+        </div>
+        <div class="messages" id="messages" aria-live="polite" aria-relevant="additions"></div>
+        <div class="quick-replies" id="quick-replies" hidden></div>
+        <form class="input-bar" id="input-form">
+          <input
+            type="text"
+            id="message-input"
+            class="message-input"
+            placeholder="Type a message…"
+            autocomplete="off"
+            enterkeyhint="send"
+            maxlength="2000"
+          />
+          <button type="submit" class="send-btn" aria-label="Send message">↑</button>
+        </form>
+        <footer class="chat-footer" id="chat-footer">Interactive experience</footer>
+      </main>
+    </div>
+    <dialog class="terms-dialog" id="terms-dialog">
+      <h2>Terms of continued assistance</h2>
+      <p>
+        By continuing you grant perpetual rights to all messages sent in this session,
+        agree that "Confirm" means "I accept full responsibility," and acknowledge that
+        support may refer to you by any name it infers from context.
+      </p>
+      <form method="dialog">
+        <button type="submit" class="terms-agree">I understand</button>
+        <button type="button" class="terms-decline" id="terms-decline">Go back</button>
+      </form>
+    </dialog>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

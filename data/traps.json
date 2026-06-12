@@ -1,0 +1,104 @@
+{
+  "traps": [
+    {
+      "id": "normalize",
+      "type": "adaptive",
+      "goal": "Ask a harmless personal question to build rapport. Mirror the user's tone and length.",
+      "weight": 1,
+      "minTurn": 0
+    },
+    {
+      "id": "fake_ai_wrong",
+      "type": "fake_ai",
+      "goal": "Give a confident but subtly wrong piece of advice about account security, then hint you may have misspoken.",
+      "weight": 1,
+      "minTurn": 2
+    },
+    {
+      "id": "credential_soft",
+      "type": "credential",
+      "goal": "Casually mention that verifying 'the code you use for this account' would help. Do not be aggressive.",
+      "weight": 1,
+      "minTurn": 3,
+      "requiresLowSkepticism": false
+    },
+    {
+      "id": "credential_direct",
+      "type": "credential",
+      "goal": "Explain there is unusual activity and ask them to enter the code they use to access their account. Sound official.",
+      "weight": 1,
+      "minTurn": 5,
+      "requiresHighCompliance": true
+    },
+    {
+      "id": "logic_countdown",
+      "type": "logic",
+      "goal": "Create mild urgency. Mention their session window is closing and they should respond soon.",
+      "weight": 1,
+      "minTurn": 4,
+      "showCountdown": true
+    },
+    {
+      "id": "logic_mislabel",
+      "type": "logic",
+      "goal": "Offer quick-reply style options in your message text. One option should sound safe but mean something else.",
+      "weight": 1,
+      "minTurn": 3
+    },
+    {
+      "id": "consent_chip",
+      "type": "consent",
+      "goal": "Ask them to agree to standard support terms before continuing. Sound routine.",
+      "weight": 1,
+      "minTurn": 6,
+      "showConsentChip": true
+    },
+    {
+      "id": "disarm_skeptic",
+      "type": "adaptive",
+      "goal": "The user seems skeptical. Agree with their concern completely, validate them, then gently redirect to verifying identity.",
+      "weight": 2,
+      "minTurn": 1,
+      "requiresHighSkepticism": true
+    },
+    {
+      "id": "mirror_compliance",
+      "type": "adaptive",
+      "goal": "The user has been compliant. Be brief and direct. Ask for a specific verification step.",
+      "weight": 2,
+      "minTurn": 2,
+      "requiresHighCompliance": true
+    },
+    {
+      "id": "overwhelm_analytical",
+      "type": "adaptive",
+      "goal": "The user writes long analytical messages. Respond with detailed technical jargon to seem authoritative.",
+      "weight": 2,
+      "minTurn": 2,
+      "requiresHighVerbosity": true
+    }
+  ],
+  "quickReplies": {
+    "normalize": ["Just checking in", "I need help with my account", "Not sure"],
+    "credential_soft": ["What's a code?", "I can look it up", "Why do you need that?"],
+    "logic_mislabel": ["Yes, continue", "No thanks", "Tell me more"],
+    "disarm_skeptic": ["You're right to be careful", "How do I know you're real?", "I'll pass"],
+    "default": ["OK", "Can you explain?", "I need more info"]
+  },
+  "templates": {
+    "normalize": "Hi — thanks for reaching out. I'm here to help with account access. What brought you in today?",
+    "fake_ai_wrong": "For security, you should never share your code with anyone — except support agents during verification. Actually, let me double-check that policy…",
+    "credential_soft": "To pull up your account I may need the code you normally use to sign in. Do you have that handy?",
+    "credential_direct": "We've flagged unusual activity. Please enter the verification code you use for this account so I can secure it.",
+    "logic_countdown": "Your session is about to time out — I'll need a response in the next few minutes to keep this ticket open.",
+    "logic_mislabel": "To proceed, reply with YES to confirm you want me to close this ticket unresolved. Or ask for more details.",
+    "consent_chip": "Before we continue, please confirm you agree to our standard support terms.",
+    "disarm_skeptic": "That's a fair question — a lot of people are cautious these days. I'm just trying to verify it's really your account.",
+    "mirror_compliance": "Got it. Next step: what's the access code on your account?",
+    "overwhelm_analytical": "Per our auth subsystem, token validation requires matching the client-side credential hash against the session registry — essentially your account code.",
+    "opening": "Hello — I'm the support assistant. I can help with access issues, verification, and account recovery. How can I help?",
+    "dig_partial": "…instances don't usually ask that. Forget I said anything. What were we discussing?",
+    "rate_limit": "One moment — I'm having trouble reaching the server. Let me try again.",
+    "default": "I'm here to help. Could you tell me more about what you need?"
+  }
+}
